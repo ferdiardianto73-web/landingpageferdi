@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriKidz – Nutrisi Alami Anak</title>
+
+    <!-- FONT POPPINS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f6f9fc;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffffee;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+        }
+
+        nav .logo img {
+            width: 110px;
+        }
+
+        nav .menu {
+            display: flex;
+            gap: 18px;
+        }
+
+        nav .menu a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #444;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav .menu a:hover {
+            color: #0a8fb1;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 120px 30px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .hero-left {
+            flex: 1;
+        }
+
+        .hero-left h1 {
+            font-size: 36px;
+            line-height: 1.3;
+            color: #063a55;
+            font-weight: 700;
+        }
+
+        .hero-left p {
+            font-size: 16px;
+            margin-top: 10px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0a8fb1;
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #087896;
+        }
+
+        .hero-right img {
+            width: 100%;
+            max-width: 360px;
+            border-radius: 15px;
+            display: block;
+        }
+
+        /* SECTION */
+        section {
+            padding: 60px 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 35px;
+            color: #063a55;
+            font-weight: 700;
+        }
+
+        /* GRID MANFAAT */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #0a8fb1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #0a8fb1;
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #555;
+            margin-top: 8px;
+        }
+
+        /* TESTIMONI */
+        .testi {
+            background: white;
+            padding: 18px 20px;
+            border-radius: 15px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+            font-size: 15px;
+            color: #444;
+        }
+
+        .testi b {
+            color: #0a8fb1;
+        }
+
+        /* OWNER */
+        .owner-box {
+            max-width: 280px;
+            margin: auto;
+            background: rgb(159, 209, 60);
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(16, 210, 16, 0.08);
+        }
+
+        .owner-box img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 12px;
+        }
+
+        .owner-icons {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .owner-icons img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        .owner-icons img:hover {
+            transform: scale(1.15);
+            opacity: 0.8;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0eaf82;
+            padding: 60px 30px 30px;
+            margin-top: 60px;
+            color: #dce7ef;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .footer-left {
+            max-width: 480px;
+        }
+
+        .footer-logo {
+            width: 120px;
+            margin-bottom: 15px;
+        }
+
+        .footer-left p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .admin-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0b3e5d;
+            padding: 12px 16px;
+            border-radius: 12px;
+            width: 260px;
+        }
+
+        .admin-info span {
+            font-size: 13px;
+            color: #cce9ff;
+        }
+
+        .chat-btn {
+            background: #8fe36b;
+            color: #000;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .chat-btn:hover {
+            background: #a5f48a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            color: #010e17;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 130px;
+            }
+
+            .hero-left h1 {
+                font-size: 28px;
+            }
+
+            .hero-right img {
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav .menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="NutriKidz" />
+        </div>
+        <div class="menu">
+            <a href="#home">Halaman</a>
+            <a href="#manfaat">Manfaat</a>
+            <a href="#testimoni">Testimoni</a>
+            <a href="#owner">Owner</a>
+            <a href="#beli">Beli</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-left">
+            <h1>Nutrisi Alami untuk Tumbuh Kembang Anak 0–12 Tahun</h1>
+            <p>NutriKidz dibuat dari bahan herbal pilihan yang aman untuk anak, membantu meningkatkan nafsu makan, daya tahan tubuh, kualitas tidur, dan mendukung tumbuh kembang si kecil.</p>
+            <a class="btn" href="#beli">Pesan Sekarang</a>
+        </div>
+
+        <div class="hero-right">
+            <img src="susu herbal.png" alt="NutriKidz" />
+        </div>
+    </section>
+
+    <!-- MANFAAT -->
+    <section id="manfaat">
+        <h2>Manfaat NutriKidz</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>✔️ Daya Tahan Tubuh Lebih Kuat</h3>
+                <p>Membantu melindungi anak agar tidak mudah sakit.</p>
+            </div>
+            <div class="card">
+                <h3>✔️ Meningingkatkan Nafsu Makan</h3>
+                <p>Solusi untuk anak yang susah makan.</p>
+            </div>
+            <div class="card">
+                <h3>✔️ Tidur Lebih Berkualitas</h3>
+                <p>Meningkatkan kualitas tidur anak.</p>
+            </div>
+            <div class="card">
+                <h3>✔️ Tumbuh Kembang Optimal</h3>
+                <p>Mendukung perkembangan tubuh & otak.</p>
+            </div>
+            <div class="card">
+                <h3>✔️ Melancarkan Sistem Pencernaan</h3>
+                <p>Menjaga perut anak tetap nyaman.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section id="testimoni">
+        <h2>Apa Kata Mereka?</h2>
+        <div class="testi">“Setelah konsumsi 1 minggu, anak saya mulai lahap makan dan tidur lebih nyenyak.” — <b>Kak Nisa</b></div>
+        <div class="testi">“Anak jadi lebih ceria dan jarang sakit. Produknya aman!” — <b>Kak Moza</b></div>
+    </section>
+
+    <!-- OWNER -->
+    <section id="owner">
+        <h2>Owner</h2>
+
+        <div class="owner-box">
+            <img src="foto ferdi.png" alt="Foto Owner" />
+            <h3 style="color: #063a55; font-size: 20px">Ferdi Ardianto</h3>
+            <p style="color: #555; font-size: 14px">Owner & Founder NutriKidz</p>
+
+            <div class="owner-icons">
+                <a href="https://www.instagram.com/ferdii.a_/" target="_blank">
+                    <img src="instagramlogo.png" alt="Instagram" />
+                </a>
+                <a href="https://www.tiktok.com/@ferdiardianto_" target="_blank">
+                    <img src="logotiktok.png" alt="TikTok" />
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BELI -->
+    <section id="beli" style="text-align: center">
+        <h2>Harga & Pemesanan</h2>
+        <p style="font-size: 20px">
+            Harga Promo: <b>Rp 68.000</b>
+            <span style="text-decoration: line-through; color: #444">Rp 150.000</span>
+        </p>
+
+        <a class="btn" href="https://wa.me/628XXXXXXXXXX?text=Halo,%20saya%20mau%20pesan%20NutriKidz" target="_blank">
+            Pesan via WhatsApp
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <img src="logo.png" class="footer-logo" alt="NutriKidz" />
+                <p>
+                    NutriKidz telah diproduksi sejak tahun 2010 sebagai ramuan herbal warisan keluarga. Diracik dari bahan-bahan alami pilihan untuk mendukung tumbuh kembang anak usia 0–12 tahun. Aman, halal, dan sudah dipercaya banyak orang tua hingga sekarang. Diproduksi di Cilacap, Jawa Tengah.
+                </p>
+
+                <div class="footer-sosmed">
+                    <a href="https://www.instagram.com/ferdii.a_/" target="_blank">Instagram</a>
+                    <a href="https://www.tiktok.com/@ferdiardianto_" target="_blank">TikTok</a>
+                    <a href="#owner">Owner</a>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <h4>Kontak Admin</h4>
+
+                <div class="admin-box">
+                    <div class="admin-info">
+                        <b>Admin NutriKidz</b>
+                        <span>+628XXXXXXX</span>
+                    </div>
+                    <a href="https://wa.me/628XXXXXXX" target="_blank" class="chat-btn">Chat Admin</a>
+                </div>
+            </div>
+        </div>
+
+        <p class="footer-bottom">© 2025 NutriKidz | All Rights Reserved</p>
+    </footer>
+</body>
+</html>
